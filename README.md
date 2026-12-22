@@ -8,7 +8,7 @@
 
 一個前後端分離的練習專案。
 
-- `API/`：ASP.NET Core 6 Web API。用 Entity Framework Core 存取 SQLite，啟動時自動套用 migration 並從 `UserSeedData.json` 寫入範例使用者。
+- `API/`：ASP.NET Core 6 Web API。用 Entity Framework Core 存取 SQLite，啟動時自動套用 migration，使用者資料表是空的時候才從 `UserSeedData.json` 寫入範例使用者。repo 內的 `API/datingapp.db` 已經有資料。
 - `client/`：Angular 12 單頁應用程式，用 Bootstrap 與 Bootswatch 的 united 主題。
 
 目前做到的功能：
@@ -20,7 +20,18 @@
 
 ## 我學了什麼
 
-2022 年 10 月到 12 月寫的。commit 以「End of section N」為單位，從 section 2 到 section 9，每個 commit 是一個段落的完成點。照這個順序走過：建 API 與資料庫、JWT 驗證、Angular 用戶端、路由與守衛、錯誤處理、擴充使用者資料與 repository 模式、會員頁面。
+2022 年 10 月到 12 月寫的。commit 以「End of section N」為單位，從 section 2 到 section 9，每個 commit 是一個段落的完成點。各段落的內容：
+
+| Section | 內容 |
+| --- | --- |
+| 2 | 建 API 專案、`AppUser` 與 SQLite 資料庫 |
+| 3 | 建 Angular 用戶端 |
+| 4 | 註冊、登入與 JWT |
+| 5 | 用戶端的導覽列、登入與註冊表單 |
+| 6 | 用戶端的路由與 `AuthGuard` |
+| 7 | 前後端的錯誤處理 |
+| 8 | 擴充使用者資料、`Photo`、repository 模式、AutoMapper、範例資料 |
+| 9 | 會員清單與會員詳細頁、JWT 攔截器 |
 
 ## 技術
 
