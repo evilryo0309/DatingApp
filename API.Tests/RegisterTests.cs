@@ -43,11 +43,23 @@ namespace API.Tests
             Assert.Equal(status, (await Join("我會做很難吃的布丁。", birthday)).StatusCode);
         }
 
-        private Task<HttpResponseMessage> Join(string introduction, DateTime? dateOfBirth = null)
+        [Theory]
+        [InlineData("Pudding")]
+        [InlineData("pudding")]
+        public async Task A_member_who_joined_with_a_capital_letter_signs_in(string typed)
+        {
+            await Join("我會做很難吃的布丁。", username: "Pudding");
+
+            var signedIn = await _api.CreateClient().PostAsJsonAsync("api/account/login", new { username = typed, password = "secret" });
+
+            Assert.Equal(HttpStatusCode.OK, signedIn.StatusCode);
+        }
+
+        private Task<HttpResponseMessage> Join(string introduction, DateTime? dateOfBirth = null, string username = "pudding")
         {
             return _api.CreateClient().PostAsJsonAsync("api/account/register", new
             {
-                username = "pudding",
+                username,
                 password = "secret",
                 knownAs = "布丁",
                 city = "台東",
