@@ -4,6 +4,8 @@
 
 *English: A dating site built along Neil Cummings' ASP.NET Core and Angular course. The extension is mine: the first message to someone has to answer a line they wrote.*
 
+[作品頁 Work page](https://evilryo0309.github.io/work/datingapp/) · [怎麼執行 Run it yourself](#怎麼執行)
+
 ![阿岑登入，挑了寧寧寫的一句「我有六把傘，沒有一把是完整的。」接下去。寧寧登入後在對話頁看到，回了一句。](docs/tour.gif)
 
 ## 接話
