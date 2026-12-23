@@ -80,8 +80,8 @@ namespace API.Tests
             Assert.Equal(
                 new[] { ("寧寧", "六把都可以。"), ("小滿", "我也常常拆開重來。") },
                 inbox.Select(c => (
-                    c.GetProperty("with").GetProperty("knownAs").GetString(),
-                    c.GetProperty("latest").GetProperty("text").GetString())));
+                    c.GetProperty("with").GetProperty("knownAs").GetString()!,
+                    c.GetProperty("latest").GetProperty("text").GetString()!)));
             Assert.Equal("assets/portraits/ning.svg", inbox[0].GetProperty("with").GetProperty("photoUrl").GetString());
         }
 
