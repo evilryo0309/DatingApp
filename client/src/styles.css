@@ -125,7 +125,7 @@ textarea { resize: none; field-sizing: content; min-height: 3.8em; }
 .note pre { max-width: 100%; max-height: 40vh; overflow: auto; padding: 22px 26px; border-radius: 5px; font: 14px/1.7 ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: pre-wrap; background: oklch(0.115 0.018 var(--h)); }
 .presses { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.toast-container { position: fixed; z-index: 30; right: var(--gutter); bottom: 28px; display: grid; gap: 10px; pointer-events: none; }
+.toast-container { position: fixed; z-index: 30; inset: auto var(--gutter) 28px; display: grid; justify-items: end; gap: 10px; pointer-events: none; }
 .ngx-toastr { padding: 14px 22px; border-radius: 4px; background: var(--ink); color: oklch(0.155 0.026 72); pointer-events: auto; cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
