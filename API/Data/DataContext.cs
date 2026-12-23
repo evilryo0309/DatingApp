@@ -10,5 +10,14 @@ namespace API.Data
         }
 
         public DbSet<AppUser>? Users { get; set; }
+        public DbSet<Message> Messages => Set<Message>();
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            builder.Entity<Message>().HasOne(m => m.Sender).WithMany().OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<Message>().HasOne(m => m.Recipient).WithMany().OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<Message>().Property(m => m.SentAt)
+                .HasConversion(sent => sent, stored => DateTime.SpecifyKind(stored, DateTimeKind.Utc));
+        }
     }
 }

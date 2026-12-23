@@ -1,14 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-test-errors',
-  templateUrl: './test-errors.component.html',
-  styleUrls: ['./test-errors.component.css']
+  templateUrl: './test-errors.component.html'
 })
 export class TestErrorsComponent implements OnInit {
-  baseUrl = 'https://localhost:5001/api/';
-  validationErrors: string[] = [];
+  baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -52,7 +51,6 @@ export class TestErrorsComponent implements OnInit {
       console.log(response);
     }, error => {
       console.log(error);
-      this.validationErrors = error;
     })
   }
 }

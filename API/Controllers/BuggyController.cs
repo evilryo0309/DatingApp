@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using API.Data;
 using API.Entities;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
@@ -18,11 +17,10 @@ namespace API.Controllers
             _context = context;
         }
 
-        [Authorize]
         [HttpGet("auth")]
-        public ActionResult<string> GetSeceret()
+        public ActionResult<string> GetUnauthorized()
         {
-            return "secret text";
+            return Unauthorized();
         }
 
         [HttpGet("not-found")]

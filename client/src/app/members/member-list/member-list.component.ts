@@ -1,24 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Member } from 'src/app/_models/member';
-import { MembersService } from 'src/app/_service/members.service';
+import { AccountService } from 'src/app/_service/account.service';
 
 @Component({
   selector: 'app-member-list',
-  templateUrl: './member-list.component.html',
-  styleUrls: ['./member-list.component.css']
+  templateUrl: './member-list.component.html'
 })
-export class MemberListComponent implements OnInit {
-  members : Member[] = [];
+export class MemberListComponent {
+  members: Member[] = this.route.snapshot.data.members;
 
-  constructor(private memberService: MembersService) { }
-
-  ngOnInit(): void {
-    this.loadMembers();
-  }
-
-  loadMembers(){
-    this.memberService.getMembers().subscribe({
-      next: members => this.members = members
-    })
-  }
+  constructor(private route: ActivatedRoute, public accountService: AccountService) { }
 }

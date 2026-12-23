@@ -454,3 +454,8 @@ $RECYCLE.BIN/
 !.vscode/extensions.json
 
 appsettings.json
+
+# SQLite, rebuilt from UserSeedData.json when the API starts
+*.db
+*.db-shm
+*.db-wal

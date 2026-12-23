@@ -1,53 +1,28 @@
-<div class="row" *ngIf="member">
-    <div class="col-4">
-        <div class="card">
-            <img src="{{member.photoUrl || './assets/user.png'}}" alt="{{member.knownAs}}"
-                class="card-img-top img-thumbnail">
-            <div class="card-body">
-                <div>
-                    <strong>Location:</strong>
-                    <p>{{member.city}}, {{member.country}}</p>
-                </div>
-                <div>
-                    <strong>Age:</strong>
-                    <p>{{member.age}}</p>
-                </div>
-                <div>
-                    <strong>Last active:</strong>
-                    <p>{{member.lastActive}}</p>
-                </div>
-                <div>
-                    <strong>Member since:</strong>
-                    <p>{{member.created}}</p>
-                </div>
-            </div>
-            <div class="card-footer">
-                <div class="btn-group d-flex">
-                    <button class="btn btn-primary">Like</button>
-                    <button class="btn btn-success">Messages</button>
-                </div>
-            </div>
+<main class="one">
+    <div class="one-poster">
+        <app-poster [member]="member"></app-poster>
+        <p>{{member.age}} 歲，{{member.city}}</p>
+    </div>
+    <div class="lines" *ngIf="!answering; else letter">
+        <h1 class="only-read">{{member.knownAs}}寫的話</h1>
+        <p class="quiet" *ngIf="mine">這是你寫的話。別人會挑一句，從那裡接起。</p>
+        <p class="quiet" *ngIf="!mine && parts.length">挑一句，從那裡接話。<a *ngIf="talking" [routerLink]="['/messages', member.username]">或是回到你們的對話</a></p>
+        <p class="quiet" *ngIf="!parts.length">{{member.knownAs}}還沒有寫任何一句話，所以現在沒有地方可以接。</p>
+        <section *ngFor="let part of parts">
+            <h2>{{part.title}}</h2>
+            <ng-container *ngFor="let line of part.lines">
+                <p class="line" *ngIf="mine; else pickable">{{line}}</p>
+                <ng-template #pickable>
+                    <button type="button" class="line" (click)="answer(line)"><span [style.view-transition-name]="line === picked ? 'line' : null">{{line}}</span></button>
+                </ng-template>
+            </ng-container>
+        </section>
+    </div>
+    <ng-template #letter>
+        <div class="letter">
+            <q>{{picked}}</q>
+            <app-composer [to]="member.username" [line]="picked" (sent)="openConversation()"></app-composer>
+            <button type="button" class="link" (click)="pickAnother()">換一句</button>
         </div>
-    </div>
-
-    <div class="col-8">
-        <tabset class="member-tabset">
-            <tab heading="About {{member.knownAs}}">
-                <h4>Description</h4>
-                <p>{{member.introduction}}</p>
-                <h4>Looking for</h4>
-                <p>{{member.lookingFor}}</p>
-            </tab>
-            <tab heading="Interests">
-                <h4>Description</h4>
-                <p>{{member.interests}}</p>
-            </tab>
-            <tab heading="Photos {{member.knownAs}}">
-                <ngx-gallery [options]="galleryOptions" [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
-            </tab>
-            <tab heading="Messages">
-                <p>Messages wiil go here</p>
-            </tab>
-        </tabset>
-    </div>
-</div>
+    </ng-template>
+</main>

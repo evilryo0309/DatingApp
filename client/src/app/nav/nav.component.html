@@ -1,41 +1,9 @@
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
-    <div class="container">
-        <a class="navbar-brand" routerLink="/" routerLinkActive="active">Dating App</a>
-
-        <ul class="navbar-nav mr-auto">
-            <ng-container  *ngIf="accountService.currentUser$ | async">
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/members" routerLinkActive="active">Matches</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/lists" routerLinkActive="active">Lists</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/messages" routerLinkActive="active">Messages</a>
-                </li>
-            </ng-container>
-            <li class="nav-item">
-                <a class="nav-link" routerLink="/errors" routerLinkActive="active">Errors</a>
-            </li>
-        </ul>
-
-        <div class="dropdown" *ngIf="(accountService.currentUser$ | async) as user" dropdown>
-            <a class="dropdown-toggle text-light" dropdownToggle>Welcome {{user.username | titlecase}}</a>
-            <div class="dropdown-menu mt-3" *dropdownMenu>
-                <a class="dropdown-item">Edit Profile</a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item" (click)="logout()">Logout</a>
-            </div>
-        </div>
-
-        <form *ngIf="(accountService.currentUser$ | async) === null" #loginform="ngForm"
-            class="form-inline mt-2 mt-md-0" (ngSubmit)="login()" autocomplete="off">
-            <input name="username" [(ngModel)]="model.username" class="form-control mr-sm-2" type="text"
-                placeholder="Username">
-            <input name="password" [(ngModel)]="model.password" class="form-control mr-sm-2" type="password"
-                placeholder="Password">
-            <button class="btn btn-success my-2 my-sm-0" type="submit">Login</button>
-        </form>
-
-    </div>
-</nav>
+<header class="bar">
+    <a class="name" routerLink="/">接話 <span>DatingApp</span></a>
+    <nav *ngIf="accountService.currentUser$ | async as user">
+        <a routerLink="/members" routerLinkActive="is-here" [routerLinkActiveOptions]="{ exact: true }">大家</a>
+        <a routerLink="/messages" routerLinkActive="is-here">對話</a>
+        <a [routerLink]="['/members', user.username]" routerLinkActive="is-here">我</a>
+        <button type="button" (click)="logout()">登出</button>
+    </nav>
+</header>

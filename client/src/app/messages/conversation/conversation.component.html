@@ -1,0 +1,19 @@
+<main class="one">
+    <a class="one-poster" [routerLink]="['/members', member.username]" [attr.aria-label]="member.knownAs + '寫的話'">
+        <app-poster [member]="member"></app-poster>
+    </a>
+    <div class="talk">
+        <h1 class="only-read">和{{member.knownAs}}的對話</h1>
+        <ol>
+            <li *ngFor="let message of messages; let last = last" [class.mine]="message.sender !== member.username">
+                <q *ngIf="message.line" [style.view-transition-name]="last ? 'line' : null">{{message.line}}</q>
+                <p>{{message.text}}</p>
+                <time [attr.datetime]="message.sentAt">{{message.sentAt | date: 'M/d HH:mm'}}</time>
+            </li>
+        </ol>
+        <app-composer *ngIf="messages.length; else quiet" [to]="member.username" (sent)="messages.push($event)"></app-composer>
+        <ng-template #quiet>
+            <p class="quiet">你們還沒說過話。<a [routerLink]="['/members', member.username]">挑一句{{member.knownAs}}寫的話</a>，從那裡接起。</p>
+        </ng-template>
+    </div>
+</main>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<path d="M124 176 C118 96 282 96 276 176 L280 246 C262 262 250 252 246 236 L154 236 C150 252 138 262 120 246 Z" style="fill:var(--night, #17130c)"/>
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M42 400 C42 320 102.04 298 165 286 L235 286 C297.96 298 358 320 358 400 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M150 400 L158 308 L242 308 L250 400 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M158 308 L150 288 M242 308 L250 288" style="fill:none;stroke:var(--cloth, #8a6a3f);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M142 160 C142 96 258 96 258 160 L258 190 C258 250 226.1 266 200 266 C173.9 266 142 250 142 190 Z" style="fill:var(--face, #f3e9da)"/>
+<path d="M138 168 C140 120 262 118 262 170 C240 150 190 150 138 168 Z" style="fill:var(--night, #17130c)"/>
+<path d="M134 142 C134 74 266 74 266 142 C230 128 170 128 134 142 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M134 142 C170 126 230 126 266 142 C272 156 236 146 200 146 C164 146 128 156 134 142 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M200 92 L200 131" style="fill:none;stroke:var(--ink, #f7f2e8);stroke-width:12;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="173" cy="184" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/><ellipse cx="227" cy="184" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/>
+<path d="M161 165 L185 163 M215 163 L239 165" style="fill:none;stroke:var(--night, #17130c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M202 192 L196 208 L205 209" style="fill:none;stroke:var(--shade, #dcc7ab);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M186 232 q14 3 26 -7" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="160" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/><ellipse cx="240" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/>
+</g>
+</svg>

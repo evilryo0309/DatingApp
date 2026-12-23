@@ -1,18 +1,22 @@
-<div class="container mt-5">
-    <div *ngIf="!registerMode" style="text-align: center;">
-        <h1>Find your match</h1>
-        <p class="lead">Come on in to view your matches... all you need to do is sign up!</p>
-        <div class="text-center">
-            <button (click)="registerToggle()" class="btn btn-primary btn-lg mr-2">Register</button>
-            <button class="btn btn-info btn-lg">Learn more</button>
+<main class="home">
+    <div class="home-say">
+        <h1><span>先讀一句，</span><span>再接話。</span></h1>
+        <p><span>這裡的每個人都寫了幾句話。</span><span>挑一句接下去，對話就從那裡開始。</span></p>
+        <a *ngIf="accountService.currentUser$ | async; else visitor" class="press" routerLink="/members">去讀大家寫的話</a>
+        <ng-template #visitor>
+            <ng-container *ngIf="!joining">
+                <app-login></app-login>
+                <p class="aside">第一次來？<button type="button" class="link" (click)="join(true)">寫一句話加入</button></p>
+            </ng-container>
+            <ng-container *ngIf="joining">
+                <app-register></app-register>
+                <p class="aside">已經有帳號？<button type="button" class="link" (click)="join(false)">回去登入</button></p>
+            </ng-container>
+        </ng-template>
+    </div>
+    <div class="belts" aria-hidden="true">
+        <div class="belt" *ngFor="let belt of belts">
+            <app-poster *ngFor="let member of belt" [member]="member" [morph]="false"></app-poster>
         </div>
     </div>
-
-    <div *ngIf="registerMode" class="container">
-        <div class="row justify-content-center">
-            <div class="col-4">
-                <app-register (cancelRegister)="cancelRegisterMode($event)"></app-register>
-            </div>
-        </div>
-    </div>
-</div>
+</main>
