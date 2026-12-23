@@ -59,6 +59,29 @@ describe('A visitor', () => {
     await app.answer('GET', 'users', []);
     expect(app.url).toBe('/members');
   });
+
+  it('reads why the join was refused and keeps what was typed', async () => {
+    const app = await OpenApp.at('/');
+
+    await app.press('寫一句話加入');
+    for (const [field, text] of Object.entries({ ...NEWCOMER, introduction: '  ', city: ' ' })) await app.type(field, text);
+    await app.press('加入');
+    await app.answer('POST', 'account/register', { errors: { City: ['住的地方不能空白。'], Introduction: ['要寫一句話，別人才能接。'] } }, 400);
+
+    expect(app.toasts).toEqual(['住的地方不能空白。要寫一句話，別人才能接。']);
+    expect(app.page.querySelector<HTMLInputElement>('[name=knownAs]').value).toBe('阿冰');
+  });
+
+  it('reads why the sign-in was refused', async () => {
+    const app = await OpenApp.at('/');
+
+    await app.type('username', ' ');
+    await app.type('password', 'ice-cold');
+    await app.press('登入');
+    await app.answer('POST', 'account/login', { errors: { Username: ['帳號不能空白。'] } }, 400);
+
+    expect(app.toasts).toEqual(['帳號不能空白。']);
+  });
 });
 
 describe('A member', () => {
