@@ -4,33 +4,43 @@ import { NotFoundComponent } from './errors/not-found/not-found.component';
 import { ServerErrorComponent } from './errors/server-error/server-error.component';
 import { TestErrorsComponent } from './errors/test-errors/test-errors.component';
 import { HomeComponent } from './home/home.component';
-import { ListsComponent } from './lists/lists.component';
 import { MemberDetailComponent } from './members/member-detail/member-detail.component';
 import { MemberListComponent } from './members/member-list/member-list.component';
-import { MessagesComponent } from './messages/messages.component';
+import { ConversationComponent } from './messages/conversation/conversation.component';
+import { InboxComponent } from './messages/inbox/inbox.component';
 import { AuthGuard } from './_guards/auth.guard';
+import { ConversationResolver, InboxResolver, MemberResolver, MembersResolver, PageTransition } from './_service/resolvers';
+
+const withMember = { member: MemberResolver, messages: ConversationResolver };
 
 const routes: Routes = [
-  { path: '', component: HomeComponent },
   {
     path: '',
     runGuardsAndResolvers: 'always',
-    canActivate: [AuthGuard],
+    resolve: { transition: PageTransition },
     children: [
-      { path: 'members', component: MemberListComponent, canActivate: [AuthGuard] },
-      { path: 'members/:username', component: MemberDetailComponent },
-      { path: 'lists', component: ListsComponent },
-      { path: 'messages', component: MessagesComponent },
+      { path: '', component: HomeComponent, pathMatch: 'full' },
+      {
+        path: '',
+        runGuardsAndResolvers: 'always',
+        canActivate: [AuthGuard],
+        children: [
+          { path: 'members', component: MemberListComponent, resolve: { members: MembersResolver } },
+          { path: 'members/:username', component: MemberDetailComponent, resolve: withMember },
+          { path: 'messages', component: InboxComponent, resolve: { conversations: InboxResolver } },
+          { path: 'messages/:username', component: ConversationComponent, resolve: withMember },
+        ]
+      },
+      { path: 'errors', component: TestErrorsComponent },
+      { path: 'not-found', component: NotFoundComponent },
+      { path: 'server-error', component: ServerErrorComponent },
+      { path: '**', component: NotFoundComponent },
     ]
-  },
-  { path: 'errors', component: TestErrorsComponent },
-  { path: 'not-found', component: NotFoundComponent },
-  { path: 'server-error', component: ServerErrorComponent },
-  { path: '**', component: NotFoundComponent, pathMatch: 'full' },
+  }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

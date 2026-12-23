@@ -1,61 +1,52 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { combineLatest } from 'rxjs';
 import { Member } from 'src/app/_models/member';
-import { MembersService } from 'src/app/_service/members.service';
-import { NgxGalleryOptions, NgxGalleryImage, NgxGalleryAnimation } from '@kolkov/ngx-gallery'
-
+import { AccountService } from 'src/app/_service/account.service';
+import { MotionService } from 'src/app/_service/motion.service';
 
 @Component({
   selector: 'app-member-detail',
-  templateUrl: './member-detail.component.html',
-  styleUrls: ['./member-detail.component.css']
+  templateUrl: './member-detail.component.html'
 })
 export class MemberDetailComponent implements OnInit {
-  member: Member | undefined;
-  galleryOptions: NgxGalleryOptions[] = [];
-  galleryImages: NgxGalleryImage[] = [];
+  member: Member;
+  parts: { title: string, lines: string[] }[];
+  talking: boolean;
+  mine: boolean;
+  picked: string | null;
+  answering: boolean;
 
-  constructor(private memberService: MembersService, private route: ActivatedRoute) { }
+  constructor(
+    private route: ActivatedRoute, private router: Router, private accountService: AccountService,
+    private motion: MotionService, private view: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.loadMember();
-
-    this.galleryOptions = [
-      {
-        width: '500px',
-        height: '500px',
-        imagePercent: 100,
-        thumbnailsColumns: 4,
-        imageAnimation: NgxGalleryAnimation.Slide,
-        preview: false
-      }
-    ];
-
-    
+    combineLatest([this.route.data, this.accountService.currentUser$]).subscribe(([{ member, messages }, user]) => {
+      this.member = member;
+      this.parts = [
+        { title: '自己', lines: member.introduction ?? [] },
+        { title: '想認識', lines: member.lookingFor ?? [] },
+        { title: '喜歡', lines: member.interests ?? [] }
+      ].filter(part => part.lines.length);
+      this.talking = messages.length > 0;
+      this.mine = member.username === user?.username;
+      this.picked = null;
+      this.answering = false;
+    });
   }
 
-  getImages(){
-    if(!this.member) return [];
-    const imageUrls = [];
-    for(const photo of this.member.photos){
-      imageUrls.push({
-        small: photo.url,
-        medium: photo.url,
-        big: photo.url
-      })
-    }
-    return imageUrls;
+  answer(line: string) {
+    this.picked = line;
+    this.view.detectChanges();
+    this.motion.show(() => this.answering = true);
   }
 
-  loadMember() {
-    const username = this.route.snapshot.paramMap.get('username');
-    if (!username) return;
-    this.memberService.getMember(username).subscribe({
-      next: member => {
-        this.member = member;
-        this.galleryImages = this.getImages();
-      }
-    })
+  pickAnother() {
+    this.motion.show(() => this.answering = false);
   }
 
+  openConversation() {
+    this.router.navigate(['/messages', this.member.username]);
+  }
 }

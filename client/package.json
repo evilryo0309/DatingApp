@@ -2,13 +2,15 @@
   "name": "client",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "ng": "node --openssl-legacy-provider ./node_modules/@angular/cli/bin/ng",
+    "start": "npm run ng -- serve",
+    "build": "npm run ng -- build",
+    "test": "npm run ng -- test --watch=false"
   },
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@angular/animations": "~12.2.0",
     "@angular/common": "~12.2.0",
@@ -18,11 +20,6 @@
     "@angular/platform-browser": "~12.2.0",
     "@angular/platform-browser-dynamic": "~12.2.0",
     "@angular/router": "~12.2.0",
-    "@kolkov/ngx-gallery": "^2.0.1",
-    "bootstrap": "^4.5.3",
-    "bootswatch": "^4.5.2",
-    "font-awesome": "^4.7.0",
-    "ngx-bootstrap": "^7.1.2",
     "ngx-toastr": "^13.0.0",
     "rxjs": "~6.6.0",
     "tslib": "^2.3.0",

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M30 400 C30 320 94.6 298 165 286 L235 286 C305.4 298 370 320 370 400 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M160 284 L130 318 L176 362 L200 322 L224 362 L270 318 L240 284 C230 312 170 312 160 284 Z" style="fill:var(--ink, #f7f2e8)"/>
+<ellipse cx="138" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/><ellipse cx="262" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/>
+<path d="M136 160 C136 96 264 96 264 160 L264 190 C264 252 228.8 268 200 268 C171.2 268 136 252 136 190 Z" style="fill:var(--face, #f3e9da)"/>
+<path d="M136 206 C142 268 176 280 200 280 C224 280 258 268 264 206 C256 236 232 216 200 216 C168 216 144 236 136 206 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M136 176 C130 98 270 98 264 176 C262 146 240 138 226 142 C196 150 168 128 150 142 C142 150 138 162 136 176 Z" style="fill:var(--night, #17130c)"/>
+<path d="M130 180 C122 74 278 74 270 180" style="fill:none;stroke:var(--ink, #f7f2e8);stroke-width:13;stroke-linecap:round;stroke-linejoin:round"/>
+<rect x="112" y="164" width="28" height="56" rx="14" style="fill:var(--night, #17130c)"/>
+<rect x="260" y="164" width="28" height="56" rx="14" style="fill:var(--night, #17130c)"/>
+<path d="M126 220 C126 262 146 262 166 252" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="170" cy="250" rx="9" ry="7" style="fill:var(--night, #17130c)"/>
+<path d="M163 188 q10 9 20 0 M217 188 q10 9 20 0" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M161 162 L185 164 M215 164 L239 162" style="fill:none;stroke:var(--night, #17130c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M202 196 L196 212 L205 213" style="fill:none;stroke:var(--shade, #dcc7ab);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M184 229 q16 13 32 0" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+</g>
+</svg>

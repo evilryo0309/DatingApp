@@ -1,15 +1,14 @@
-<ng-container>
-    <button (click)="get500Error()" class="btn btn-outline-primary mr-3">Test 500 Error</button>
-    <button (click)="get400Error()" class="btn btn-outline-primary mr-3">Test 400 Error</button>
-    <button (click)="get401Error()" class="btn btn-outline-primary mr-3">Test 401 Error</button>
-    <button (click)="get404Error()" class="btn btn-outline-primary mr-3">Test 404 Error</button>
-    <button (click)="get400ValidationError()" class="btn btn-outline-primary mr-3">Test 400 Validation Error</button>
-
-    <div class="row mt-5" *ngIf="validationErrors.length">
-        <ul class="text-danger">
-            <li *ngFor="let error of validationErrors">
-                {{error}}
-            </li>
-        </ul>
+<main class="note">
+    <h1>故意出錯。</h1>
+    <p>每個按鈕向 API 要一種錯誤，看網站怎麼接住它。</p>
+    <div class="presses">
+        <button class="press" (click)="get500Error()">500 伺服器錯誤</button>
+        <button class="press" (click)="get400Error()">400 錯誤的請求</button>
+        <button class="press" (click)="get401Error()">401 沒有登入</button>
+        <button class="press" (click)="get404Error()">404 找不到</button>
+        <button class="press" (click)="get400ValidationError()">400 表單驗證</button>
     </div>
-</ng-container>
+    <ul *ngIf="validationErrors.length">
+        <li *ngFor="let error of validationErrors">{{error}}</li>
+    </ul>
+</main>

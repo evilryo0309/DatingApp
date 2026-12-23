@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<path d="M42 400 C42 320 102 298 165 286 L235 286 C298 298 358 320 358 400 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M138 160 C138 96 262 96 262 160 L262 190 C262 250 227.9 266 200 266 C172.1 266 138 250 138 190 Z" style="fill:var(--face, #f3e9da)"/>
+</g>
+</svg>

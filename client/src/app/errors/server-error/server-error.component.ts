@@ -3,8 +3,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-server-error',
-  templateUrl: './server-error.component.html',
-  styleUrls: ['./server-error.component.css']
+  templateUrl: './server-error.component.html'
 })
 export class ServerErrorComponent implements OnInit {
   error: any;

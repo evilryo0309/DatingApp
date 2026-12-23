@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<ellipse cx="200" cy="186" rx="140" ry="140" style="fill:var(--night, #17130c)"/>
+<ellipse cx="200" cy="186" rx="130" ry="130" style="fill:none;stroke:var(--cloth, #8a6a3f);stroke-width:2"/>
+<ellipse cx="200" cy="186" rx="118" ry="118" style="fill:none;stroke:var(--cloth, #8a6a3f);stroke-width:2"/>
+<ellipse cx="200" cy="186" rx="100" ry="100" style="fill:none;stroke:var(--cloth, #8a6a3f);stroke-width:2"/>
+<path d="M132 176 C122 88 278 88 268 176 L272 226 L250 232 L150 232 L128 226 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M54 400 C54 320 109.48 298 165 286 L235 286 C290.52 298 346 320 346 400 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M116 344 C160 372 240 372 284 344 M112 374 C160 402 240 402 288 374" style="fill:none;stroke:var(--ink, #f7f2e8);stroke-width:11;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M144 160 C144 96 256 96 256 160 L256 190 C256 248 225.2 264 200 264 C174.8 264 144 248 144 190 Z" style="fill:var(--face, #f3e9da)"/>
+<path d="M140 188 C134 104 266 104 262 176 C240 176 196 172 176 146 C168 166 152 178 140 188 Z" style="fill:var(--ink, #f7f2e8)"/>
+<ellipse cx="174" cy="194" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/><ellipse cx="226" cy="194" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/>
+<path d="M202 196 L196 212 L205 213" style="fill:none;stroke:var(--shade, #dcc7ab);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M186 232 q14 3 26 -7" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="160" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/><ellipse cx="240" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/>
+<ellipse cx="138" cy="226" rx="5" ry="5" style="fill:var(--night, #17130c)"/>
+<ellipse cx="262" cy="226" rx="5" ry="5" style="fill:var(--night, #17130c)"/>
+</g>
+</svg>

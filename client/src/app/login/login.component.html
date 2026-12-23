@@ -1,0 +1,5 @@
+<form (ngSubmit)="login()" ngNativeValidate>
+    <label>帳號 <input name="username" [(ngModel)]="model.username" required autocomplete="username" autocapitalize="none"></label>
+    <label>密碼 <input name="password" [(ngModel)]="model.password" required type="password" autocomplete="current-password"></label>
+    <button class="press">登入</button>
+</form>

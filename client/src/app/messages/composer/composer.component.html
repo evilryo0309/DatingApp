@@ -1,0 +1,4 @@
+<form (ngSubmit)="send()">
+    <textarea #words name="text" [(ngModel)]="text" rows="3" maxlength="1000" placeholder="接下去寫……" aria-label="你的回話"></textarea>
+    <button class="press" [disabled]="sending || !text.trim()">送出</button>
+</form>

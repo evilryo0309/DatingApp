@@ -1,0 +1,15 @@
+<main class="inbox">
+    <h1>上次說到哪？</h1>
+    <ul>
+        <li *ngFor="let conversation of conversations" [style.--h]="hueOf(conversation.with.id)">
+            <a [routerLink]="['/messages', conversation.with.username]">
+                <app-poster [member]="conversation.with"></app-poster>
+                <h2>{{conversation.with.knownAs}}</h2>
+                <p>{{conversation.latest.text}}</p>
+                <mark *ngIf="conversation.latest.sender === conversation.with.username">換你接話</mark>
+                <time [attr.datetime]="conversation.latest.sentAt">{{conversation.latest.sentAt | date: 'M/d HH:mm'}}</time>
+            </a>
+        </li>
+    </ul>
+    <p class="quiet" *ngIf="!conversations.length">還沒有對話。<a routerLink="/members">去讀大家寫的話</a>，挑一句接下去。</p>
+</main>

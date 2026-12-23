@@ -1,32 +1,20 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ToastrService } from 'ngx-toastr';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { AccountService } from '../_service/account.service';
 
 @Component({
   selector: 'app-register',
-  templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  templateUrl: './register.component.html'
 })
-export class RegisterComponent implements OnInit {
-  @Output() cancelRegister = new EventEmitter();
+export class RegisterComponent {
   model: any = {};
 
-  constructor(private accountService: AccountService, private toastr: ToastrService) { }
-
-  ngOnInit(): void {
-  }
+  constructor(private accountService: AccountService, private router: Router) { }
 
   register() {
-    this.accountService.register(this.model).subscribe(response =>{
-      console.log(response);
-      this.cancel();
-    }, error => {
-      console.log(error);
-      this.toastr.error(error.error);
-    })
-  }
-
-  cancel() {
-    this.cancelRegister.emit(false);
+    this.accountService.register(this.model).subscribe({
+      next: () => this.router.navigateByUrl('/members'),
+      error: () => { }
+    });
   }
 }

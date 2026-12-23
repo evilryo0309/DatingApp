@@ -37,7 +37,10 @@ module.exports = function (config) {
     colors: true,
     logLevel: config.LOG_INFO,
     autoWatch: true,
-    browsers: ['Chrome'],
+    browsers: ['StillChrome'],
+    customLaunchers: {
+      StillChrome: { base: 'ChromeHeadless', flags: ['--force-prefers-reduced-motion'] }
+    },
     singleRun: false,
     restartOnFileChange: true
   });

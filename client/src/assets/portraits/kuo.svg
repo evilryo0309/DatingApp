@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M34 400 C34 320 97.08 298 165 286 L235 286 C302.92 298 366 320 366 400 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M166 288 L200 330 L234 288 L256 296 L200 372 L144 296 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<ellipse cx="136" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/><ellipse cx="264" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/>
+<path d="M136 160 C136 96 264 96 264 160 L264 190 C264 254 228.8 270 200 270 C171.2 270 136 254 136 190 Z" style="fill:var(--face, #f3e9da)"/>
+<path d="M134 172 C124 96 176 84 206 92 C250 82 280 112 266 172 C262 150 250 136 236 130 C206 142 170 138 156 130 C146 140 138 152 134 172 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M262 164 L286 142" style="fill:none;stroke:var(--night, #17130c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M262 164 L268 158" style="fill:none;stroke:var(--ink, #f7f2e8);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="172" cy="188" rx="21" ry="18" style="fill:none;stroke:var(--night, #17130c);stroke-width:5"/>
+<ellipse cx="228" cy="188" rx="21" ry="18" style="fill:none;stroke:var(--night, #17130c);stroke-width:5"/>
+<path d="M193 186 Q200 180 207 186" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<ellipse cx="172" cy="189" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/><ellipse cx="228" cy="189" rx="5.5" ry="8" style="fill:var(--night, #17130c)"/>
+<path d="M202 200 L196 216 L205 217" style="fill:none;stroke:var(--shade, #dcc7ab);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M200 222 C186 214 164 224 158 240 C174 246 192 242 200 234 C208 242 226 246 242 240 C236 224 214 214 200 222 Z" style="fill:var(--ink, #f7f2e8)"/>
+<path d="M190 250 q10 5 20 0" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+</g>
+</svg>

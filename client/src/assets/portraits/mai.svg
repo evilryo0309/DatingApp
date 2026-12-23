@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<g id="art">
+<ellipse cx="200" cy="74" rx="36" ry="32" style="fill:var(--night, #17130c)"/>
+<path d="M170 236 L170 292 C178 316 222 316 230 292 L230 236 Z" style="fill:var(--shade, #dcc7ab)"/>
+<path d="M42 400 C42 320 102.04 298 165 286 L235 286 C297.96 298 358 320 358 400 Z" style="fill:var(--cloth, #8a6a3f)"/>
+<path d="M152 290 C168 330 232 330 248 290 L262 298 C240 350 160 350 138 298 Z" style="fill:var(--ink, #f7f2e8)"/>
+<ellipse cx="140" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/><ellipse cx="260" cy="188" rx="11" ry="17" style="fill:var(--face, #f3e9da)"/>
+<path d="M140 160 C140 96 260 96 260 160 L260 190 C260 246 227 262 200 262 C173 262 140 246 140 190 Z" style="fill:var(--face, #f3e9da)"/>
+<path d="M136 176 C128 92 272 92 264 176 C262 140 236 124 200 124 C164 124 138 140 136 176 Z" style="fill:var(--night, #17130c)"/>
+<path d="M141 136 C168 104 232 104 259 136" style="fill:none;stroke:var(--ink, #f7f2e8);stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M168 117 L164 107 M200 111 L200 98 M232 117 L236 107" style="fill:none;stroke:var(--cloth, #8a6a3f);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M163 187 q10 -11 20 0 M217 187 q10 -11 20 0" style="fill:none;stroke:var(--night, #17130c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M161 159 L185 159 M215 159 L239 159" style="fill:none;stroke:var(--night, #17130c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M202 192 L196 208 L205 209" style="fill:none;stroke:var(--shade, #dcc7ab);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M178 226 L222 226 C222 248 178 248 178 226 Z" style="fill:var(--night, #17130c)"/><path d="M183 226 L217 226 L215 233 L185 233 Z" style="fill:var(--ink, #f7f2e8)"/>
+<ellipse cx="160" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/><ellipse cx="240" cy="212" rx="11" ry="7" style="fill:var(--shade, #dcc7ab)"/>
+</g>
+</svg>
