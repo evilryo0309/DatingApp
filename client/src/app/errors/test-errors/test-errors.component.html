@@ -8,7 +8,4 @@
         <button class="press" (click)="get404Error()">404 找不到</button>
         <button class="press" (click)="get400ValidationError()">400 表單驗證</button>
     </div>
-    <ul *ngIf="validationErrors.length">
-        <li *ngFor="let error of validationErrors">{{error}}</li>
-    </ul>
 </main>

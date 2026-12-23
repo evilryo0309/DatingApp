@@ -8,7 +8,6 @@ import { environment } from 'src/environments/environment';
 })
 export class TestErrorsComponent implements OnInit {
   baseUrl = environment.apiUrl;
-  validationErrors: string[] = [];
 
   constructor(private http: HttpClient) { }
 
@@ -52,7 +51,6 @@ export class TestErrorsComponent implements OnInit {
       console.log(response);
     }, error => {
       console.log(error);
-      this.validationErrors = error;
     })
   }
 }

@@ -22,8 +22,8 @@ export class ErrorInterceptor implements HttpInterceptor {
         const reason = typeof error.error === 'string' ? error.error : null;
         switch (error.status) {
           case 400:
-            if (error.error.errors) throw Object.values(error.error.errors).flat();
-            this.toastr.error(reason ?? '這個請求有問題。');
+            const wrongFields = error.error.errors;
+            this.toastr.error(wrongFields ? Object.values(wrongFields).flat().join('') : reason ?? '這個請求有問題。');
             break;
           case 401:
             this.toastr.error(reason ?? '登入過期了，請再登入一次。');
