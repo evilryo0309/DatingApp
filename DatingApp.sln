@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API", "API\API.csproj", "{0A462ED1-F3EE-474D-91E7-9753B205959F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API.Tests", "API.Tests\API.Tests.csproj", "{F8F2B1D6-0C47-47BE-B253-7805048F5ED6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{0A462ED1-F3EE-474D-91E7-9753B205959F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A462ED1-F3EE-474D-91E7-9753B205959F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0A462ED1-F3EE-474D-91E7-9753B205959F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8F2B1D6-0C47-47BE-B253-7805048F5ED6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8F2B1D6-0C47-47BE-B253-7805048F5ED6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8F2B1D6-0C47-47BE-B253-7805048F5ED6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8F2B1D6-0C47-47BE-B253-7805048F5ED6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
