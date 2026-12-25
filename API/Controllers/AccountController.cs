@@ -12,6 +12,8 @@ namespace API.Controllers
 {
     public class AccountController : BaseApiController
     {
+        private const string UsernameTaken = "這個帳號有人用了。";
+
         private readonly DataContext _context;
         private readonly ITokenService _tokenService;
 
@@ -24,7 +26,7 @@ namespace API.Controllers
         [HttpPost("register")]
         public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
         {
-            if(await UserExist(registerDto.Username)) return BadRequest("這個帳號有人用了。");
+            if(await UserExist(registerDto.Username)) return BadRequest(UsernameTaken);
             if(registerDto.DateOfBirth!.Value.CalculateAge() < 18) return BadRequest("滿十八歲才能加入。");
             
             using var hmac = new HMACSHA512();
@@ -41,7 +43,14 @@ namespace API.Controllers
             };
             
             _context.Add(user);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException) when (_context.Users.Any(x => x.UserName == user.UserName))
+            {
+                return BadRequest(UsernameTaken);
+            }
 
             return new UserDto
             {

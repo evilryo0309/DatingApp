@@ -14,6 +14,7 @@ namespace API.Data
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
+            builder.Entity<AppUser>().HasIndex(u => u.UserName).IsUnique();
             builder.Entity<Message>().HasOne(m => m.Sender).WithMany().OnDelete(DeleteBehavior.Restrict);
             builder.Entity<Message>().HasOne(m => m.Recipient).WithMany().OnDelete(DeleteBehavior.Restrict);
             builder.Entity<Message>().Property(m => m.SentAt)
