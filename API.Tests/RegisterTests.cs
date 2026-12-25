@@ -75,6 +75,56 @@ namespace API.Tests
             Assert.Equal(HttpStatusCode.OK, signedIn.StatusCode);
         }
 
+        [Fact]
+        public async Task Two_joins_at_the_same_moment_make_one_member()
+        {
+            var visitor = _api.CreateClient();
+            for (var round = 0; round < 10; round++)
+            {
+                var username = $"pudding{round}";
+                var joins = await Task.WhenAll(Enumerable.Range(0, 4)
+                    .Select(_ => Task.Run(() => Join("我會做很難吃的布丁。", username: username))));
+
+                Assert.Single(joins, join => join.StatusCode == HttpStatusCode.OK);
+                foreach (var refused in joins.Where(join => join.StatusCode != HttpStatusCode.OK))
+                {
+                    Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
+                    Assert.Equal("這個帳號有人用了。", await refused.Content.ReadAsStringAsync());
+                }
+
+                var signedIn = await visitor.PostAsJsonAsync("api/account/login", new { username, password = "secret" });
+                Assert.Equal(HttpStatusCode.OK, signedIn.StatusCode);
+            }
+        }
+
+        [Theory]
+        [InlineData("ning?x")]
+        [InlineData("ning#x")]
+        [InlineData("ning/x")]
+        [InlineData("ning ")]
+        [InlineData("..")]
+        public async Task A_username_that_points_at_another_address_is_refused(string username)
+        {
+            var refused = await Join("我會做很難吃的布丁。", username: username);
+
+            Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
+            Assert.Contains("帳號只能用文字、數字、_ 和 -。", (await refused.Content.ReadFromJsonAsync<JsonElement>())
+                .GetProperty("errors").GetProperty("Username").EnumerateArray().Select(reason => reason.GetString()));
+        }
+
+        [Theory]
+        [InlineData("布丁")]
+        [InlineData("pudding_94-a")]
+        public async Task A_username_of_letters_digits_and_dashes_opens_its_own_page(string username)
+        {
+            await Join("我會做很難吃的布丁。", username: username);
+            var lin = await _api.SignIn("lin");
+
+            var member = await lin.GetFromJsonAsync<JsonElement>($"api/users/{username}");
+
+            Assert.Equal(username, member.GetProperty("username").GetString());
+        }
+
         private async Task<HashSet<string>> Reasons(string form, object fields)
         {
             var refused = await _api.CreateClient().PostAsJsonAsync($"api/account/{form}", fields);
